@@ -12,7 +12,7 @@ TOKEN = os.getenv("DISCORD_TOKEN")
 intents = discord.Intents.default()
 intents.message_content = True
 
-KEYWORDS = ["蠻", "挺", "不賴"]
+KEYWORDS = ["蠻", "挺", "不賴", "滿", "呃"]
 PATTERN = re.compile("((?:" + "|".join(map(re.escape, KEYWORDS)) + ")+)")
 
 DATA_FILE = "data.json"
