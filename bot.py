@@ -13,7 +13,7 @@ intents = discord.Intents.default()
 intents.message_content = True
 
 KEYWORDS = ["蠻", "挺", "不賴"]
-PATTERN = re.compile("(" + "|".join(map(re.escape, KEYWORDS)) + ")")
+PATTERN = re.compile("((?:" + "|".join(map(re.escape, KEYWORDS)) + ")+)")
 
 DATA_FILE = "data.json"
 
@@ -156,7 +156,7 @@ async def on_message(message):
         highlighted_text = PATTERN.sub(r"**\1**", content)
 
         reply_msg = (
-            f"⚠️ {message.author.mention} 觸發了徐或警告！你已經觸發了 **{count}** 次徐或警告。\n"
+            f"⚠️ {message.author.mention} **觸發了徐或警告！你已經觸發了 {count} 次徐或警告。**\n"
             f"> {highlighted_text}"
         )
         await message.channel.send(reply_msg)
