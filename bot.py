@@ -32,7 +32,10 @@ bot_data = load_data()
 
 class KeywordBot(discord.Client):
     def __init__(self):
-        super().__init__(intents=intents)
+        super().__init__(
+            intents=intents,
+            allowed_mentions=discord.AllowedMentions.none()
+        )
         self.tree = app_commands.CommandTree(self)
 
     async def setup_hook(self):
@@ -160,5 +163,4 @@ async def on_message(message):
             f"> {highlighted_text}"
         )
         await message.channel.send(reply_msg)
-
 client.run(TOKEN)
